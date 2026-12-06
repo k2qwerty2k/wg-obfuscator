@@ -47,7 +47,7 @@ Originally built as a quick personal solution, this project has grown into a ful
 * **Handshake randomization**  
   WireGuard handshake packets are padded with random dummy data, so their obfuscated sizes vary significantly. This makes it difficult for anyone monitoring traffic to spot patterns or reliably fingerprint handshakes. Even data packets can have their size increased by a few random bytes too.
 * **Masking**  
-  Starting from version 1.4, the project introduces masking support: the ability to disguise traffic as another protocol. This is especially useful when DPI only allows whitelisted protocols. At the moment, the only available option is STUN emulation. Since STUN is commonly used for video calls, it is rarely blocked.
+  Starting from version 1.4, the project introduces masking support: the ability to disguise traffic as another protocol. This is especially useful when DPI only allows whitelisted protocols. Currently available options are STUN and RTP emulation. Since both are commonly used for video calls, they are rarely blocked.
 * **Very fast and efficient**  
   The obfuscator is designed to be extremely fast, with minimal CPU and memory overhead. It can handle high traffic loads without noticeable performance degradation.
 * **Built-in NAT table**  
@@ -294,13 +294,15 @@ Then, in **WireGuard Obfuscator**, specify the same mark:
 ### Masking
 As of version 1.4, masking support is available - the ability to disguise traffic as another protocol. This is especially useful when DPI only allows whitelisted protocols. You can set masking mode using the `masking` option in the config file or the `--masking` parameter on the command line.
 
-At the moment, the only available option is STUN emulation. Since STUN is commonly used for video calls, it is rarely blocked. So, currently supported values are:
+STUN and RTP emulation are available. Both protocols are commonly used for voice and video calls, so they are rarely blocked. Supported values are:
 * `NONE` 
   No masking at all. The obfuscator will not mask outgoing traffic and will not recognize or process any incoming masked traffic.
 * `AUTO`  
   The obfuscator will not mask outgoing traffic by default. However, if the first packet from the client (on the 'source-lport' side) is masked, the server will autodetect the masking type and switch to it, allowing the client to choose the masking mode independently.
 * `STUN`  
   Forces the use of the STUN protocol for outgoing traffic and only accepts incoming traffic that is STUN-masked.
+* `RTP`  
+  Forces the use of the RTP protocol for outgoing traffic and only accepts incoming traffic that is RTP-masked. The traffic is disguised as a real-time voice/video stream: each packet is wrapped into a valid RTP packet (12-byte header, per-session SSRC and payload type, continuous sequence numbers and timestamps). The session is announced with a short signaling exchange, and the signaling token is derived from the obfuscation key, so a peer that does not know the key cannot establish an RTP session. The overhead is 12 bytes per packet (half of STUN).
 
 ### Allowing Non-Obfuscated Clients
 

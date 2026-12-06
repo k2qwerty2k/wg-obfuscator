@@ -51,7 +51,7 @@ static void show_usage(void)
         "  -k, --key=<key>            Obfuscation key \n"
         "                             (required, must be 1-255 characters long)\n"
         "  -a, --masking=<type>       Masking type (optional, default - AUTO)\n"
-        "                             Supported values: STUN, AUTO, NONE\n"
+        "                             Supported values: STUN, RTP, AUTO, NONE\n"
         "  -b, --static-bindings=<ip>:<port>:<port>,...\n"
         "                             Comma-separated static bindings for two-way mode\n"
         "                             as <client_ip>:<client_port>:<forward_port>\n"
