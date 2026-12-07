@@ -77,7 +77,7 @@ Add the container using the `container/add` command. This will download the late
   name=wg-obfuscator \
   root-dir=wg-obfuscator-data \
   start-on-boot=yes \
-  remote-image=clustermeerkat/wg-obfuscator:latest
+  remote-image=k2qwerty2k/wg-obfuscator:latest
 ```
 
 ### 10. Check the logs

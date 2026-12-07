@@ -573,7 +573,8 @@ After applying, you can verify the route is active by going to **Status → Rout
 ## Support
 
 For issues specific to OpenWrt packaging, please check:
-- [GitHub Issues](https://github.com/ClusterM/wg-obfuscator/issues)
+- [GitHub Issues (only for RTP)](https://github.com/k2qwerty2k/wg-obfuscator/issues)
+- [GitHub Issues](https://github.com/k2qwerty2k/wg-obfuscator/issues)
 - Main README for general configuration help
 - OpenWrt forums for platform-specific questions
 

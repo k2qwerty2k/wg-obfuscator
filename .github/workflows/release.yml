@@ -411,8 +411,8 @@ jobs:
         with:
           push: true
           tags: |
-            clustermeerkat/${{ env.IMAGE_NAME }}:latest
-            clustermeerkat/${{ env.IMAGE_NAME }}:${{ steps.prep.outputs.version }}
+            k2qwerty2k/${{ env.IMAGE_NAME }}:latest
+            k2qwerty2k/${{ env.IMAGE_NAME }}:${{ steps.prep.outputs.version }}
           platforms: ${{ env.PLATFORMS }}
           build-args: |
             RELEASE=1

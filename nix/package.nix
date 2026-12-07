@@ -51,13 +51,13 @@ stdenv.mkDerivation rec {
       - Built-in NAT table for multiple clients
       - Two-way mode with static bindings
     '';
-    homepage = "https://github.com/ClusterM/wg-obfuscator";
+    homepage = "https://github.com/k2qwerty2k/wg-obfuscator";
     license = licenses.gpl3;
     maintainers = [{
-      name = "Alexey Cluster";
-      email = "cluster@cluster.wtf";
-      github = "ClusterM";
-      githubId = 4236181;
+      name = "Pavel Sochelnikov";
+      email = "qwerty@qwhome.ru";
+      github = "k2qwerty2k";
+      githubId = 6691217;
     }];
     platforms = platforms.unix;
     mainProgram = "wg-obfuscator";

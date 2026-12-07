@@ -41,6 +41,6 @@ jobs:
         with:
           push: true
           tags: |
-            clustermeerkat/${{ env.IMAGE_NAME }}:nightly
+            k2qwerty2k/${{ env.IMAGE_NAME }}:nightly
           platforms: ${{ env.PLATFORMS }}
           context: .

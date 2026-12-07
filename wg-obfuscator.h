@@ -20,7 +20,7 @@
 #endif
 
 #define WG_OBFUSCATOR_VERSION "1.6"
-#define WG_OBFUSCATOR_GIT_REPO "https://github.com/ClusterM/wg-obfuscator"
+#define WG_OBFUSCATOR_GIT_REPO "https://github.com/k2qwerty2k/wg-obfuscator"
 
 #define LL_DEFAULT      LL_INFO  // default logging level
 

@@ -7,20 +7,20 @@ This repository provides a Nix flake for easy installation and deployment of Wir
 ### Run directly (without installing)
 
 ```bash
-nix run github:ClusterM/wg-obfuscator -- --help
+nix run github:k2qwerty2k/wg-obfuscator -- --help
 ```
 
 ### Try it out
 
 ```bash
-nix shell github:ClusterM/wg-obfuscator
+nix shell github:k2qwerty2k/wg-obfuscator
 wg-obfuscator --version
 ```
 
 ### Install to user profile
 
 ```bash
-nix profile install github:ClusterM/wg-obfuscator
+nix profile install github:k2qwerty2k/wg-obfuscator
 ```
 
 ## Development
@@ -52,7 +52,7 @@ Add to your `flake.nix` inputs:
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     wg-obfuscator = {
-      url = "github:ClusterM/wg-obfuscator";
+      url = "github:k2qwerty2k/wg-obfuscator";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

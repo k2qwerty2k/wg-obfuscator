@@ -1,4 +1,4 @@
-# WireGuard Obfuscator
+# WireGuard Obfuscator(+RTP)
 
 WireGuard Obfuscator is a tool designed to disguise WireGuard traffic as random data or a different protocol, making it much harder for DPI (Deep Packet Inspection) systems to detect and block. This can be extremely useful if your ISP or government attempts to block or throttle WireGuard traffic.
 
@@ -63,7 +63,7 @@ Originally built as a quick personal solution, this project has grown into a ful
 * **Very low dependency footprint**  
   No large external libraries or frameworks are required.
 * **Android client**  
-  A very simple Android port of the obfuscator is available: https://github.com/ClusterM/wg-obfuscator-android/ - it allows you to obfuscate WireGuard traffic on Android devices, including phones, tablets, and Android TVs.
+  A very simple Android port of the obfuscator (without RTP) is available: https://github.com/ClusterM/wg-obfuscator-android/ - it allows you to obfuscate WireGuard traffic on Android devices, including phones, tablets, and Android TVs.
 * **Easy web UI**  
   If you want a ready-made WireGuard server with obfuscation and a web panel instead of configuring this tool by hand, see [WireGuard Obfuscator Easy](https://github.com/ClusterM/wg-obfuscator-easy).
 
@@ -543,12 +543,12 @@ make
 > **Note:** On macOS, the obfuscator is only available as a command-line application. You need to run it from the terminal and manage startup yourself.
 
 ### Android
-A very simple Android port of the obfuscator is available: https://github.com/ClusterM/wg-obfuscator-android/ - it allows you to obfuscate WireGuard traffic on Android devices, including phones, tablets, and Android TVs.
+A very simple Android port of the obfuscator (without RTP) is available: https://github.com/ClusterM/wg-obfuscator-android/ - it allows you to obfuscate WireGuard traffic on Android devices, including phones, tablets, and Android TVs.
 
 ### Running Docker Container on Linux
 
-WireGuard Obfuscator is available as a multi-architecture Docker image:
-**[clustermeerkat/wg-obfuscator on Docker Hub](https://hub.docker.com/r/clustermeerkat/wg-obfuscator)**
+WireGuard Obfuscator(+RTP) is available as a multi-architecture Docker image:
+**[k2qwerty2k/wg-obfuscator on Docker Hub](https://hub.docker.com/r/k2qwerty2k/wg-obfuscator)**
 
 **Supported tags:**
 
@@ -577,7 +577,7 @@ version: '3.8'
 
 services:
   wg-obfuscator:
-    image: clustermeerkat/wg-obfuscator:latest
+    image: k2qwerty2k/wg-obfuscator:latest
     volumes:
       - ./.wg-obfuscator.conf:/etc/wg-obfuscator/wg-obfuscator.conf
     ports:
@@ -586,7 +586,7 @@ services:
     restart: unless-stopped
 ```
 
-* **`image`** can be changed to use a specific tag (e.g., `clustermeerkat/wg-obfuscator:1.1`).
+* **`image`** can be changed to use a specific tag (e.g., `k2qwerty2k/wg-obfuscator:1.1`).
 * Place your config as `.wg-obfuscator.conf` in the same directory as `docker-compose.yml`, or adjust the volume path.
 * **Port mapping** (`13255:13255/udp`) must correspond to your obfuscator’s listen port.
 
@@ -599,12 +599,12 @@ docker run -d \
   --name wg-obfuscator \
   -v $PWD/.wg-obfuscator.conf:/etc/wg-obfuscator/wg-obfuscator.conf \
   -p 13255:13255/udp \
-  clustermeerkat/wg-obfuscator:latest
+  k2qwerty2k/wg-obfuscator:latest
 ```
 
 ### WireGuard Obfuscator Easy
 
-If you need a full WireGuard server with obfuscation and a web management interface rather than the standalone obfuscator, use [WireGuard Obfuscator Easy](https://github.com/ClusterM/wg-obfuscator-easy). It is a Docker-only panel that creates clients, generates configs and QR codes, and runs this obfuscator for you.
+If you need a full WireGuard server with obfuscation (without RTP) and a web management interface rather than the standalone obfuscator, use [WireGuard Obfuscator Easy](https://github.com/ClusterM/wg-obfuscator-easy). It is a Docker-only panel that creates clients, generates configs and QR codes, and runs this obfuscator for you.
 
 ### OpenWrt
 
@@ -663,24 +663,29 @@ The documentation covers:
 
 ## Download
 * You can always find the latest release (source code, Docker images and ready-to-use binaries for Linux, Windows, and macOS) at:  
-https://github.com/ClusterM/wg-obfuscator/releases
+https://github.com/k2qwerty2k/wg-obfuscator/releases
 * Also, you can download automatic CI builds at:  
-  https://clusterm.github.io/wg-obfuscator/  
+  https://k2qwerty2k.github.io/wg-obfuscator/  
   Download it only if you want to test new features or bug fixes that are not yet released. Can be buggy or unstable, use at your own risk!
-* Android port:  
+* Android port (without RTP):  
   https://github.com/ClusterM/wg-obfuscator-android
-* WireGuard Obfuscator Easy (web UI + WireGuard server in Docker):  
+* WireGuard Obfuscator (without RTP) Easy (web UI + WireGuard server in Docker):  
   https://github.com/ClusterM/wg-obfuscator-easy
 
 
 ## Credits
-* Me: [Cluster](https://github.com/ClusterM), email: cluster@cluster.wtf
+* [k2qwerty2k](https://github.com/k2qwerty2k), email: qwerty@qwhome.ru
+* [Cluster](https://github.com/ClusterM), email: cluster@cluster.wtf
 * [WireGuard](https://www.wireguard.com/) - the VPN protocol this tool is designed to obfuscate.
 * [uthash](https://troydhanson.github.io/uthash/) - a great C library for hash tables, used for the NAT table.
 
 
 ## Support the Developer and the Project
 
+*ME*
+* [Donationalerts](https://www.donationalerts.com/r/k2qwerty2k)
+
+*Cluster*
 * [GitHub Sponsors](https://github.com/sponsors/ClusterM)
 * [Buy Me A Coffee](https://www.buymeacoffee.com/cluster)
 * [Sber](https://messenger.online.sberbank.ru/sl/Lnb2OLE4JsyiEhQgC)

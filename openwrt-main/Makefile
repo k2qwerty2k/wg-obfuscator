@@ -1,5 +1,6 @@
 #
 # Copyright (C) 2024-2026 Alexey Cluster <cluster@cluster.wtf>
+# Modified by Pavel Sochelnikov <qwerty@qwhome.ru>, 2026
 #
 # This is free software, licensed under the GNU General Public License v3.
 # See /LICENSE for more information.
@@ -12,7 +13,7 @@ PKG_VERSION:=1.6
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
-PKG_SOURCE_URL:=https://codeload.github.com/ClusterM/wg-obfuscator/tar.gz/v$(PKG_VERSION)?
+PKG_SOURCE_URL:=https://codeload.github.com/k2qwerty2k/wg-obfuscator/tar.gz/v$(PKG_VERSION)?
 PKG_HASH:=57d7d02a84f198a0fde8bf8f37673b517e27fa83c0ac9305b480ae41e428e4e2
 
 PKG_MAINTAINER:=Alexey Cluster <cluster@cluster.wtf>
@@ -28,7 +29,7 @@ define Package/wg-obfuscator
   CATEGORY:=Network
   SUBMENU:=VPN
   TITLE:=WireGuard traffic obfuscator
-  URL:=https://github.com/ClusterM/wg-obfuscator
+  URL:=https://github.com/k2qwerty2k/wg-obfuscator
 endef
 
 define Package/wg-obfuscator/description
